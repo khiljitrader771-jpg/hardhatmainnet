@@ -1,0 +1,6 @@
+{
+  "name": "Hardhat Mainnet Studio",
+  "description": "Hardhat smart contract workbench with 5,000,000 ETH funding configuration, Solidity compiler, and Chain ID 1 Etherscan auto-deployment scripts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

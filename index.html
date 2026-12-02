@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hardhat Mainnet Studio</title>
+    <script>
+      (function () {
+        function isExtensionCrossOriginError(src, msg, err) {
+          var text = String(msg || (err && err.message) || '');
+          var stack = String((err && err.stack) || '');
+          var fromExtension =
+            (typeof src === 'string' && src.indexOf('chrome-extension://') === 0) ||
+            stack.indexOf('chrome-extension://') !== -1;
+          var isCrossOrigin =
+            text.indexOf('cross-origin frame') !== -1 ||
+            text.indexOf("property 'origin' from 'Location'") !== -1;
+          return fromExtension && isCrossOrigin;
+        }
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (isExtensionCrossOriginError(event.filename, event.message, event.error)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (event) {
+            var reason = event.reason;
+            if (isExtensionCrossOriginError('', reason && reason.message, reason)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Hardhat smart contract workbench with 5,000,000 ETH funding configuration, Solidity compiler, and Chain ID 1 Etherscan auto-deployment scripts."
+    />
+    <meta property="og:title" content="Hardhat Mainnet Studio" />
+    <meta
+      property="og:description"
+      content="Hardhat smart contract workbench with 5,000,000 ETH funding configuration, Solidity compiler, and Chain ID 1 Etherscan auto-deployment scripts."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
